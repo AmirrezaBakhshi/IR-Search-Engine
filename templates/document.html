@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ doc_id }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="page">
+
+    <header class="header">
+        <h1 class="logo">Document Viewer</h1>
+        <p class="subtitle">Viewing: <b>{{ doc_id }}</b></p>
+
+        <p class="meta-info">
+            Words: <b>{{ words }}</b> |
+            Characters: <b>{{ characters }}</b> |
+            Lines: <b>{{ lines }}</b>
+        </p>
+
+        {% if query %}
+            <p class="query-display">
+                Highlighting terms for query: <b>"{{ query }}"</b>
+            </p>
+        {% endif %}
+    </header>
+
+    <main class="doc-card">
+        <div class="top-actions">
+            <a href="/" class="back-link">← Back to Search</a>
+        </div>
+
+        <pre class="doc-content">{{ content | safe }}</pre>
+    </main>
+
+    <footer class="footer">
+        <p>Information Retrieval Project | Document Preview + Highlighting</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

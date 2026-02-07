@@ -1,0 +1,20 @@
+{
+  "weather": ["Doc1.txt", "Doc5.txt"],
+  "summer sunny day": ["Doc1.txt", "Doc5.txt"],
+  "winter snow": ["Doc1.txt"],
+  "rainy day": ["Doc1.txt"],
+  "coffee morning routine": ["Doc4.txt"],
+  "walk in the morning": ["Doc4.txt"],
+  "books reading": ["Doc2.txt"],
+  "fiction and nonfiction books": ["Doc2.txt"],
+  "food nutrition healthy diet": ["Doc3.txt"],
+  "protein carbohydrates vitamins": ["Doc3.txt"],
+  "music genres pop jazz rock": ["Doc6.txt", "Doc8.txt"],
+  "music emotions motivation": ["Doc6.txt", "Doc8.txt"],
+  "internet security misinformation": ["Doc7.txt"],
+  "online shopping social media": ["Doc7.txt"],
+  "travel cultures museums landmarks": ["Doc9.txt"],
+  "road trip plane train travel": ["Doc9.txt"],
+  "animals pets dogs cats": ["Doc10.txt"],
+  "wildlife endangered animals habitat": ["Doc10.txt"]
+}

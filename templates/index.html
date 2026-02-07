@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IR Search Engine</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="page">
+
+    <header class="header">
+        <h1 class="logo">IR Search Engine</h1>
+        <p class="subtitle">Text Document Retrieval using TF-IDF and Cosine Similarity</p>
+    </header>
+
+    <main class="card">
+        <h2 class="card-title">Search Documents</h2>
+
+        {% if error %}
+            <div class="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="/search" class="search-form">
+            <input type="text" name="query" class="search-input"
+                   placeholder="Type your query here..." required>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label for="top_k">Top Results</label>
+                    <select name="top_k" id="top_k" class="select-box">
+                        <option value="5">Top 5</option>
+                        <option value="10" selected>Top 10</option>
+                        <option value="15">Top 15</option>
+                        <option value="20">Top 20</option>
+                    </select>
+                </div>
+
+                <div class="control-group toggle-group">
+                    <label>Query Expansion</label>
+                    <label class="switch">
+                        <input type="checkbox" name="use_expansion">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="search-button">Search</button>
+        </form>
+
+        <div class="note">
+            <p><b>Tip:</b> Try queries like <i>music</i>, <i>travel culture</i>, <i>internet security</i>, <i>healthy diet</i>.</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Information Retrieval Course Project | Built with Python & Flask</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

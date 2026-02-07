@@ -1,0 +1,26 @@
+{
+  "doc_to_int": {
+    "Doc1.txt": 0,
+    "Doc10.txt": 1,
+    "Doc2.txt": 2,
+    "Doc3.txt": 3,
+    "Doc4.txt": 4,
+    "Doc5.txt": 5,
+    "Doc6.txt": 6,
+    "Doc7.txt": 7,
+    "Doc8.txt": 8,
+    "Doc9.txt": 9
+  },
+  "int_to_doc": {
+    "0": "Doc1.txt",
+    "1": "Doc10.txt",
+    "2": "Doc2.txt",
+    "3": "Doc3.txt",
+    "4": "Doc4.txt",
+    "5": "Doc5.txt",
+    "6": "Doc6.txt",
+    "7": "Doc7.txt",
+    "8": "Doc8.txt",
+    "9": "Doc9.txt"
+  }
+}

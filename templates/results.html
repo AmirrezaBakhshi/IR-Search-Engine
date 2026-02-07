@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - {{ query }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="page">
+
+    <header class="header">
+        <h1 class="logo">IR Search Engine</h1>
+        <p class="subtitle">Results for: <b>"{{ query }}"</b></p>
+        <p class="meta-info">
+            Search Time: <b>{{ elapsed_ms }} ms</b> |
+            Top-K: <b>{{ top_k }}</b>
+        </p>
+    </header>
+
+    <main class="results-container">
+
+        <div class="top-actions">
+            <a href="/" class="back-link">← New Search</a>
+        </div>
+
+        <div class="query-info">
+            <p><b>Query Tokens:</b> {{ query_tokens }}</p>
+
+            {% if use_expansion %}
+                <p><b>Expanded Tokens:</b> {{ expanded_tokens }}</p>
+            {% endif %}
+        </div>
+
+        <div class="results-grid">
+
+            <!-- BEFORE EXPANSION -->
+            <section class="results-card">
+                <h2 class="results-title">Before Query Expansion</h2>
+
+                {% if results_before|length == 0 %}
+                    <p class="empty-message">No relevant documents found.</p>
+                {% else %}
+                    <ul class="results-list">
+                        {% for item in results_before %}
+                            <li class="result-item">
+                                <div class="result-header">
+                                    <span class="rank">#{{ loop.index }}</span>
+
+                                    <a href="/document/{{ item.doc_id }}?q={{ query }}" class="doc-link">
+                                        {{ item.doc_id }}
+                                    </a>
+                                </div>
+
+                                <div class="snippet">
+                                    {{ item.snippet | safe }}
+                                </div>
+
+                                <div class="doc-meta">
+                                    <span>Matches: <b>{{ item.matches }}</b></span>
+                                    <span>Words: <b>{{ item.words }}</b></span>
+                                    <span>Chars: <b>{{ item.characters }}</b></span>
+                                </div>
+
+                                <div class="score-bar-container">
+                                    <div class="score-bar" style="width: {{ (item.score * 100) | round(2) }}%;"></div>
+                                </div>
+
+                                <div class="score-text">
+                                    Similarity Score: {{ "%.5f"|format(item.score) }}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </section>
+
+            <!-- AFTER EXPANSION -->
+            {% if use_expansion %}
+            <section class="results-card">
+                <h2 class="results-title">After Query Expansion</h2>
+
+                {% if results_after|length == 0 %}
+                    <p class="empty-message">No relevant documents found.</p>
+                {% else %}
+                    <ul class="results-list">
+                        {% for item in results_after %}
+                            <li class="result-item">
+                                <div class="result-header">
+                                    <span class="rank">#{{ loop.index }}</span>
+
+                                    <a href="/document/{{ item.doc_id }}?q={{ query }}" class="doc-link">
+                                        {{ item.doc_id }}
+                                    </a>
+                                </div>
+
+                                <div class="snippet">
+                                    {{ item.snippet | safe }}
+                                </div>
+
+                                <div class="doc-meta">
+                                    <span>Matches: <b>{{ item.matches }}</b></span>
+                                    <span>Words: <b>{{ item.words }}</b></span>
+                                    <span>Chars: <b>{{ item.characters }}</b></span>
+                                </div>
+
+                                <div class="score-bar-container">
+                                    <div class="score-bar" style="width: {{ (item.score * 100) | round(2) }}%;"></div>
+                                </div>
+
+                                <div class="score-text">
+                                    Similarity Score: {{ "%.5f"|format(item.score) }}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </section>
+            {% endif %}
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>TF-IDF + Cosine Similarity | Query Expansion | Snippet Preview Enabled</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
