@@ -1,5 +1,7 @@
 # Information Retrieval Engine
 
+[![Tests](https://github.com/AmirrezaBakhshi/IR-Search-Engine/actions/workflows/tests.yml/badge.svg)](https://github.com/AmirrezaBakhshi/IR-Search-Engine/actions/workflows/tests.yml)
+
 A Python and Flask document-retrieval application built around an inverted index, TF-IDF weighting, cosine similarity, and synonym-based query expansion. It includes a small sample corpus, persisted index artifacts, document previews, and a pytest regression suite.
 
 ## Retrieval pipeline
