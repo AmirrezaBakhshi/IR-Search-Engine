@@ -24,10 +24,7 @@ class Evaluator:
         if not relevant_docs:
             return 0.0
 
-        top_k_docs = results[:k]
-        if not top_k_docs:
-            return 0.0
-
-        hits = sum(1 for doc in top_k_docs if doc in relevant_docs)
-        # When fewer than k documents are retrieved, score only the returned set.
-        return hits / len(top_k_docs)
+        # Precision@k uses k as its denominator, even when fewer than k
+        # documents are returned; unfilled ranks count as non-relevant.
+        hits = sum(1 for doc in results[:k] if doc in relevant_docs)
+        return hits / k
