@@ -2,6 +2,14 @@ name: Capture application demo
 
 on:
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "app.py"
+      - "scripts/**"
+      - "templates/**"
+      - "static/**"
+      - ".github/workflows/demo.yml"
 
 permissions:
   contents: read
