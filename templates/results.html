@@ -48,7 +48,7 @@
                                 <div class="result-header">
                                     <span class="rank">#{{ loop.index }}</span>
 
-                                    <a href="/document/{{ item.doc_id }}?q={{ query }}" class="doc-link">
+                                    <a href="{{ url_for('document_view', doc_id=item.doc_id, q=query) }}" class="doc-link">
                                         {{ item.doc_id }}
                                     </a>
                                 </div>
@@ -90,7 +90,7 @@
                                 <div class="result-header">
                                     <span class="rank">#{{ loop.index }}</span>
 
-                                    <a href="/document/{{ item.doc_id }}?q={{ query }}" class="doc-link">
+                                    <a href="{{ url_for('document_view', doc_id=item.doc_id, q=query) }}" class="doc-link">
                                         {{ item.doc_id }}
                                     </a>
                                 </div>
