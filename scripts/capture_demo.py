@@ -27,7 +27,7 @@ with sync_playwright() as playwright:
 
     page.goto(BASE_URL, wait_until="networkidle")
     page.locator('input[name="query"]').fill("music")
-    page.locator('input[name="use_expansion"]').check()
+    page.locator('label.switch').click()
     page.get_by_role("button", name="Search").click()
     page.wait_for_load_state("networkidle")
     page.screenshot(path=str(OUTPUT_DIR / "04-query-expansion.png"), full_page=True)
