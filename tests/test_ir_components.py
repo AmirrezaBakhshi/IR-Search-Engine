@@ -27,8 +27,6 @@ def test_dictionary_counts_document_frequency_not_term_frequency():
 
 
 def test_inverted_index_contains_each_document_once_per_term():
-    builder = InvertedIndexBuilder()
-
     result = InvertedIndexBuilder().build({
         "b.txt": ["apple", "apple", "pear"],
         "a.txt": ["apple", "banana"],
@@ -57,7 +55,6 @@ def test_vector_model_ranks_matching_document_first():
         "banana.txt": {"banana": 1.0},
     }
     model = VectorSpaceModel(dictionary, total_docs=2)
-    model.compute_idf()
 
     results = model.search(["apple"], documents, top_k=2)
 
@@ -65,6 +62,12 @@ def test_vector_model_ranks_matching_document_first():
     assert results[0][0] == "apple.txt"
     assert results[0][1] > 0
     assert all(score > 0 for _, score in results)
+
+
+def test_vector_model_returns_no_results_for_unknown_terms():
+    model = VectorSpaceModel({"apple": 1}, total_docs=1)
+
+    assert model.search(["unknown"], {"apple.txt": {"apple": 1.0}}) == []
 
 
 def test_query_expansion_preserves_original_terms_and_adds_synonyms():
