@@ -12,10 +12,21 @@ app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 MAX_QUERY_LENGTH = 500
 
 engine = IREngine(DOCUMENTS_DIR, STORAGE_DIR, enable_stemming=ENABLE_STEMMING)
-if os.path.exists(os.path.join(STORAGE_DIR, "dictionary.json")):
-    engine.load_all()
-else:
-    engine.build_all()
+_index_ready = False
+
+
+def ensure_index_ready():
+    """Load or build the search index on first use, not during module import."""
+    global _index_ready
+    if _index_ready:
+        return
+    dictionary_path = os.path.join(STORAGE_DIR, "dictionary.json")
+    if os.path.isfile(dictionary_path):
+        engine.load_all()
+    else:
+        engine.build_all()
+    _index_ready = True
+
 
 expander = QueryExpander(QueryExpander.load_synonyms(SYNONYMS_FILE))
 preprocessor = Preprocessor(enable_stemming=ENABLE_STEMMING)
@@ -53,6 +64,7 @@ def search():
     if len(query) > MAX_QUERY_LENGTH:
         return render_template("index.html", error=f"Query must be {MAX_QUERY_LENGTH} characters or fewer.")
 
+    ensure_index_ready()
     started = time.perf_counter()
     query_tokens = preprocessor.tokenize(query)
     expanded_tokens = expander.expand(query_tokens) if use_expansion else query_tokens
@@ -101,4 +113,5 @@ def document_view(doc_id):
 
 
 if __name__ == "__main__":
+    ensure_index_ready()
     app.run(host="127.0.0.1", port=5000, debug=False)
