@@ -56,10 +56,10 @@ def test_spell_checker_corrects_close_vocabulary_terms():
     assert SpellChecker({"python", "flask", "retrieval"}).suggest(["pythno", "flask"]) == ["python", "flask"]
 
 
-def test_precision_at_k_uses_available_results_when_fewer_than_k(tmp_path):
+def test_precision_at_k_uses_k_as_denominator(tmp_path):
     path = tmp_path / "relevance.json"
     path.write_text('{"search": ["a.txt"]}', encoding="utf-8")
     evaluator = Evaluator(str(path))
-    assert evaluator.precision_at_k("search", ["a.txt"], k=10) == 1.0
+    assert evaluator.precision_at_k("search", ["a.txt"], k=10) == 0.1
     assert evaluator.precision_at_k("search", ["a.txt", "b.txt"], k=2) == 0.5
     assert evaluator.precision_at_k("search", ["a.txt"], k=0) == 0.0
